@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Finance Dashboard</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+    button { margin: 10px; padding: 10px; }
+    pre { background: #f0f0f0; padding: 10px; display: inline-block; text-align: left; }
+  </style>
+</head>
+<body>
+  <h1>💰 Finance Dashboard</h1>
+  <button onclick="convert()">Convertir USD→EUR</button>
+  <button onclick="interest()">Calcular interés</button>
+  <button onclick="login()">Login</button>
+  <pre id="output"></pre>
+
+  <script>
+    async function convert() {
+      const res = await fetch('http://python-api:5000/convert?amount=100');
+      document.getElementById('output').textContent = JSON.stringify(await res.json(), null, 2);
+    }
+
+    async function interest() {
+      const res = await fetch('http://node-api:3000/interest?principal=1000&rate=5&years=2');
+      document.getElementById('output').textContent = JSON.stringify(await res.json(), null, 2);
+    }
+
+    async function login() {
+      const res = await fetch('http://java-api:8080/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ user: 'admin', password: '1234' })
+      });
+      document.getElementById('output').textContent = JSON.stringify(await res.json(), null, 2);
+    }
+  </script>
+</body>
+</html>

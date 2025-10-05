@@ -1,0 +1,25 @@
+version: "3.8"
+services:
+  python-api:
+    build: ./app-python
+    ports:
+      - "5000:5000"
+
+  node-api:
+    build: ./app-node
+    ports:
+      - "3000:3000"
+
+  java-api:
+    build: ./app-java
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build: ./app-frontend
+    ports:
+      - "8081:80"
+    depends_on:
+      - python-api
+      - node-api
+      - java-api
